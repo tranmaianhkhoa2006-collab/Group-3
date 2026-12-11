@@ -1,0 +1,1 @@
+Seed = "[HITS: High-coverage LLM-based Unit Test Generation via Method Slicing](https://doi.org/10.1145/3691620.3695501)": Đã INCLUDE vòng 2, gần RQ 4/4 (P, I, C, O), xuất bản năm 2024 (trong 3 năm gần đây, 33 tài liệu tham khảo), citation = 99. Hoà với các bài còn lại (P I C O), phá hoà bằng citation/năm = 99 / 3 = 33 cao nhất.
