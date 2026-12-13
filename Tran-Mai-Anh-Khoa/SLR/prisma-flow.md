@@ -4,7 +4,7 @@
 - **Nguồn nhánh snowballing:** Semantic Scholar (References và Citations của seed R154), lấy ngày 12/12/2026
 - **Ngày lấy dữ liệu phễu chính:** 7–8/12/2026 · **Ngày cập nhật:** 13/12/2026
 - **Đếm trên file:** `01_all_record.xlsx` (2 sheet), `02_after_screening_v1.xlsx`, `03_final_included.xlsx`
-- **Trạng thái:** phễu chính đã chốt. Nhánh snowballing đã chạy 1 lượt (lùi + tiến) từ seed R154: **KK = 4**, **Final tổng = 29**.
+- **Trạng thái:** phễu chính đã chốt. Nhánh snowballing đã chạy 1 lượt (lùi + tiến) từ seed R154: **KK = 3**, **Final tổng = 28**.
 - **Sơ đồ:** mermaid ở mục 1.3 và `prisma-flow.drawio`, cùng bố cục với sơ đồ mẫu của môn (Tuần 6, Bước 8), cùng số liệu
 
 ## 1. Phễu chính (số đã chốt, không đổi về sau)
@@ -51,13 +51,13 @@ flowchart TD
   C -.-> X2["Loại ở vòng 2: N = 22<br/>EXCLUDE trong 03: IC-T 18 · IC-P 3 · IC-I 1"]
   D -.- SN["Nhánh snowballing riêng: seed R154 (10.1145/3844945)"]
   SN --> S["Snowballing: N = 66<br/>thêm vào 01 (đã bỏ trùng EC-D) · lùi 36 · tiến 30"]
-  S -->|"V1 loại 46: IC-P 29 · IC-Y 12 · EC-A 4 · IC-I 1"| S2["Đọc full-text: N = 20<br/>chỉ dòng snowball · lùi 6 · tiến 14"]
-  S2 -->|"V2 loại 16: IC-P 7 · EC-A 4 · IC-T 3 · IC-E 1 · IC-I 1"| K["Included snowball: 4<br/>source = snowball-* · lùi 2 · tiến 2"]
-  D --> F["Final included tổng: 25 + 4 = 29<br/>= số dòng Include trong 03 (cả hai nhánh)"]
+  S -->|"V1 loại 47: IC-P 29 · IC-Y 12 · EC-A 4 · IC-I 1 · EC-D 1"| S2["Đọc full-text: N = 19<br/>chỉ dòng snowball · lùi 5 · tiến 14"]
+  S2 -->|"V2 loại 16: IC-P 7 · EC-A 4 · IC-T 3 · IC-E 1 · IC-I 1"| K["Included snowball: 3<br/>source = snowball-* · lùi 1 · tiến 2"]
+  D --> F["Final included tổng: 25 + 3 = 28<br/>= số dòng Include trong 03 (cả hai nhánh)"]
   K --> F
 ```
 
-**Kiểm:** 320 − 68 = 252 · 252 − 205 = 47 · 47 − 22 = 25 | 66 − 46 = 20 · 20 − 16 = 4 | 25 + 4 = 29 ✓
+**Kiểm:** 320 − 68 = 252 · 252 − 205 = 47 · 47 − 22 = 25 | 66 − 47 = 19 · 19 − 16 = 3 | 25 + 3 = 28 ✓
 
 ## 2. Nhánh snowballing (làm sau vòng 2, cùng IC/EC, cùng 2 vòng lọc)
 
@@ -71,11 +71,11 @@ flowchart TD
 
 | Seed (DOI) | Hướng | Số đã lướt | Thêm vào 01 | Loại V1 | Đọc full-text | Loại V2 | Include cuối |
 |---|---|---|---|---|---|---|---|
-| 10.1145/3844945 | lùi | 68 | 36 | 30 | 6 | 4 | 2 |
+| 10.1145/3844945 | lùi | 68 | 36 | 31 | 5 | 4 | 1 |
 | 10.1145/3844945 | tiến | 70 | 30 | 16 | 14 | 12 | 2 |
-| **Tổng** | | | **SS = 66** | **S1 = 46** | **S2 = 20** | **S3 = 16** | **KK = 4** |
+| **Tổng** | | | **SS = 66** | **S1 = 47** | **S2 = 19** | **S3 = 16** | **KK = 3** |
 
-**Kiểm:** 66 − 46 = 20 · 20 − 16 = 4 ✓ (lùi 36 − 30 = 6, 6 − 4 = 2; tiến 30 − 16 = 14, 14 − 12 = 2)
+**Kiểm:** 66 − 47 = 19 · 19 − 16 = 3 ✓ (lùi 36 − 31 = 5, 5 − 4 = 1; tiến 30 − 16 = 14, 14 − 12 = 2)
 
 | Ô | Cách đếm |
 |---|---|
@@ -89,27 +89,28 @@ flowchart TD
 
 | Nhóm | N | Chi tiết |
 |---|---|---|
-| Loại V1 (S1) | 46 | IC-P 29, IC-Y 12 (toàn bộ ở hướng lùi), EC-A 4 (dòng không dính IC/EC khác), IC-I 1 |
+| Loại V1 (S1) | 47 | IC-P 29, IC-Y 12 (toàn bộ ở hướng lùi), EC-A 4 (dòng không dính IC/EC khác), IC-I 1, EC-D 1 (R365, bản arXiv trùng R177) |
 | Loại V2 (S3) | 16 | IC-P 7, EC-A 4, IC-T 3, IC-E 1, IC-I 1 |
-| Included (KK) | 4 | R324, R350 (tiến); R365, R366 (lùi) |
+| Included (KK) | 3 | R324, R350 (tiến); R366 (lùi) |
 
 | Bài included từ snowballing | Hướng | Venue, năm |
 |---|---|---|
 | R324 Beyond Coverage: Automatic Test Suite Augmentation for Enhanced Effectiveness using LLMs | tiến | Proc. ACM Program. Lang., 2026 |
 | R350 A Large-Scale Empirical Study on Fine-Tuning LLMs for Unit Testing | tiến | Proc. ACM Softw. Eng., 2024 |
-| R365 Exploring the Effectiveness of LLMs in Generating Unit Tests | lùi | arXiv, 2023 |
 | R366 Automatic Generation of Test Cases Based on Bug Reports: a Feasibility Study with LLMs | lùi | ICSE-Companion, 2024 |
 
 Quy tắc: chỉ 1 lượt; bài mới INCLUDE không làm seed tiếp; cập nhật thẳng vào `01`, `02`, `03` (không tạo bộ file riêng); 25 bài của phễu chính không sửa.
 
 ## 3. Final included tổng
 
-**25 + KK = 25 + 4 = 29** = số dòng `INCLUDE` trong `03` (cả hai nhánh) ✓
+**25 + KK = 25 + 3 = 28** = số dòng `INCLUDE` trong `03` (cả hai nhánh) ✓
 
 ## 4. Ghi chú trung thực cho báo cáo (hạn chế)
 
 1. **68 bài bị loại vì không lấy được abstract** (không phải bản trùng). Quy ước môn học là thiếu abstract thì đánh Unsure. Nêu rõ trong phần hạn chế; khoảng 47/68 tiêu đề có vẻ đúng chủ đề (LLM sinh unit test).
 2. **57 bài không lấy được full-text (EC-A)** đang nằm trong "Loại vòng 1" của phễu chính, còn ở nhánh snowballing 4 bài EC-A nằm ở "Loại vòng 2". Theo PRISMA 2020 cả hai thuộc nhóm "report not retrieved".
+
+3. **Bản trùng ở nhánh snowballing:** R365 (bản arXiv 2305.00418, tiêu đề v1 "Exploring the Effectiveness of LLMs in Generating Unit Tests") là cùng nghiên cứu với R177 (EASE 2024, DOI 10.1145/3661167.3661216) đã Include ở phễu chính. Không dò ra lúc lướt tiêu đề vì tiêu đề và DOI khác nhau. Ghi `EC-D = Y` trong `02`, giữ bản đã xuất bản R177, và bỏ R365 khỏi `03`; phễu chính không đổi.
 
 
 ## 5. Mẫu kiểm số PRISMA cá nhân
@@ -123,7 +124,7 @@ Quy tắc: chỉ 1 lượt; bài mới INCLUDE không làm seed tiếp; cập nh
 | Loại V2 (VV) | 22 |
 | Final phễu chính (UU) | 25 |
 | Snowballing thêm vào 01 (SS) | 66 |
-| Snowball: loại V1 (S1) | 46 |
-| Snowball: full-text (S2) | 20 |
+| Snowball: loại V1 (S1) | 47 |
+| Snowball: full-text (S2) | 19 |
 | Snowball: loại V2 (S3) | 16 |
-| Included từ snowballing (KK) | 4 |
+| Included từ snowballing (KK) | 3 |
