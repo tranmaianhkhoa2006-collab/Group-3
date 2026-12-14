@@ -80,9 +80,3 @@ Danh sách 30 bài INCLUDE:
 - Snowballing (11): S05 Root-cause-driven prompt design · S07 TestCTRL · S10 LLMs as Test Generators (SBES) · S12 CANDOR · S13 MutGen · S16 IntUT · S17 Panta · S18 CubeTesterAI · S19 MultiFileTest · S20 Test Wars · S21 JsonATG
 
 Bài loại bằng EC-A (không lấy được full-text): R015, R069, S22 — các lần thử phải ghi trong search-log.md.
-
-## Cho PRISMA nhóm
-
-- n (nguồn Semantic Scholar) = Final phễu chính = 19.
-- Đóng góp vào n5 (included từ snowballing) = 11.
-- Khi gộp nhóm, bài trùng với bài của thành viên khác bị loại ở dòng bỏ trùng nhóm; không sửa số trong file cá nhân này.
