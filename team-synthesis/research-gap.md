@@ -1,51 +1,64 @@
-## Phần 1: Đánh giá đủ 5 Gap bạn đã đưa ra & Lý do chọn/loại
-
-### 1. Gap 1 — Hệ thống đồng tiến hóa đối kháng sinh Test vs. Mutant (`AdverTest`, `UAgent`)
-- **Gồm 4 tiểu mục:** Tích hợp tầng ràng buộc đặc tả chống *Misguidance Effect* (`GAP-T`); đo *Test Smells* qua nhiều vòng lặp đối kháng (`GAP-M`); đánh giá đa ngôn ngữ/Java 17+ hậu-cutoff (`GAP-D`); đối chứng chéo các mô hình đồng tiến hóa trên cùng ngân sách (`GAP-C`).
-- **Lý do đánh giá:** Đây là nhóm gap thuộc **dạng đắt (160–250 giờ)**. Bạn phải tự xây dựng hoặc cài đặt lại toàn bộ kiến trúc đa tác tử đối kháng nhiều vòng (*Test Agent* vs. *Mutant Agent*), sinh mutant trên từng dòng mã và chạy hàng loạt vòng lặp tốn kém tài nguyên/API (như `AdverTest` mất ~485s/method). Không phù hợp tiêu chí "dễ làm nhất".
-
-### 2. Gap 2 — Đối chứng Prompt 2 bước (A: `GAP-T`) & Dữ liệu bài toán độc lập IBM CodeNet (B: `GAP-D`)
-- **Nội dung:** So sánh trực tiếp prompt 2 bước (Kịch bản $\rightarrow$ Mã, không vòng lặp sửa lỗi) với prompt 1 bước trực tiếp trên 100 bài toán Java dạng `stdin`/`stdout` của IBM CodeNet; đồng thời đối chiếu với mức nền biên dịch ~36% của R295 trên SBST 2020.
-- **Lý do đánh giá:** Thuộc **dạng rẻ (~30–40 giờ)** vì dùng dataset công khai (IBM CodeNet) và đối chứng có sẵn (prompt 1 bước). Tuy nhiên, tiểu mục B (`GAP-D`) có điểm yếu phương pháp luận: đem tỷ lệ biên dịch ~36% của R295 (chạy trên lớp OOP đa phụ thuộc của SBST 2020) để so sánh chéo với bài toán thuật toán độc lập (`stdin`/`stdout`) là khập khiễng về môi trường thực nghiệm.
-
-### 3. Gap 3 — Đối chứng Prompt 2 bước vs. 1 bước, so sánh ChatGPT vs. Claude, và cô lập nhiễu phụ thuộc trên IBM CodeNet
-- **Nội dung:** Tách bạch tác động của bước trung gian kịch bản (`GAP-C`), so sánh song song hai họ LLM thương mại ChatGPT và Claude, và dùng IBM CodeNet để loại bỏ nhiễu từ lỗi thiếu ngữ cảnh phụ thuộc ngoài lớp (`cannot find symbol`).
-- **Lý do đánh giá:** Ý cô lập nhiễu phụ thuộc trên IBM CodeNet rất sắc bén và rẻ, nhưng **ý "thiếu so sánh chéo giữa ChatGPT và Claude" đã bị phản chứng** bởi chính dữ liệu trong Gap 5 (nhiều nghiên cứu gần đây đã đánh giá song song cả GPT và Claude Sonnet trên cùng bộ benchmark). Nếu giữ luận điểm này sẽ bị bắt bẻ về tính mới.
-
-### 4. Gap 4 — Đối chứng ChatGPT & Claude dùng Prompt 2 bước vs. 1 bước trên IBM CodeNet (Gap A: `GAP-T`) & Đo tỷ lệ biên dịch nguyên bản không sửa lỗi hậu kỳ (Gap B: `GAP-M`)
-- **Nội dung:** Tập trung vào hai mảnh ghép rẻ và đo được tự động:
-  - **(A)** So sánh prompt 2 bước (*Scenario* $\rightarrow$ *Code*) với prompt 1 bước trên tập IBM CodeNet.
-  - **(B)** Đo tỷ lệ *compile-and-run* nguyên bản **trước mọi bước sửa lỗi hậu kỳ** để tách bạch hiệu quả thuần túy của prompt.
-- **Lý do đánh giá:** Cực kỳ khả thi và chặt chẽ về mặt đo lường (Gap B giải quyết đúng nhược điểm các bài trước bị vòng lặp sửa lỗi che lấp hiệu quả của prompt). Điểm duy nhất cần tinh chỉnh là hạ vai trò của việc so sánh "ChatGPT vs. Claude" từ *điểm mới chính* xuống thành *biến kiểm tra tính nhất quán qua hai họ mô hình* (như Gap 5 đã lưu ý).
-
-### 5. Gap 5 — Bằng chứng mâu thuẫn về Prompt có bước trung gian (`GAP-C` / `GAP-T`) & Thiếu kiểm chứng trên bài toán độc lập IBM CodeNet (`GAP-D`)
-- **Nội dung:** Chỉ ra 3 điểm:
-  1. Chưa có đối chứng trực tiếp giữa *Kịch bản* $\rightarrow$ *Mã* và *1 bước*, trong khi các dạng trung gian gần nhất (kế hoạch JSON, docstring, CoT) cho kết quả mâu thuẫn từ "không khác biệt" ($p=0.346$) đến "chênh 30–46 điểm %".
-  2. 17/33 paper đều đánh giá trên dự án phụ thuộc phức tạp, chưa bài nào dùng bài toán độc lập `stdin`/`stdout` của IBM CodeNet để tách lỗi cấu trúc prompt khỏi lỗi thiếu ngữ cảnh/mock.
-  3. Chủ động loại bỏ luận điểm giả "chưa so ChatGPT với Claude" và thừa nhận thẳng nguy cơ rò rỉ dữ liệu của CodeNet (2021) ở mục *Threats to Validity*.
-- **Lý do đánh giá:** Đây là bản phát biểu **chín muồi nhất về mặt phản chứng khoa học**, đã tự loại bỏ các lỗ hổng của Gap 2, 3, 4 và giữ trọn vẹn chi phí ở mức **dạng rẻ**.
+# Tổng hợp Đánh giá và Lựa chọn Research Gap: Sinh Unit Test Tự động với LLM
 
 ---
 
-## Phần 2: Chọn ra 1 Gap duy nhất & Dẫn chứng thuyết phục nhất
+## 1. Sàng lọc 5 tập hợp Gap theo bộ tiêu chí chuẩn
 
-Từ 5 Gap trên, lựa chọn tối ưu và dễ làm nhất là **Gap 5** (kết hợp với thước đo *compile-and-run nguyên bản không sửa lỗi hậu kỳ* từ **Gap 4 — Gap B**).
+Để chọn ra **1 Gap dễ làm và khả thi nhất**, cả 5 phương án được đánh giá qua 4 bộ lọc:
+1. Hạn chế chưa được giải quyết với >= 3 paper cùng nêu.
+2. Phân loại `GAP-T/M/D/C` & Chi phí thực thi (**Rẻ** vs. **Đắt**).
+3. Kiểm tra phản chứng.
+4. Khả năng cô lập biến số.
 
-### 4 dẫn chứng thuyết phục nhất vì sao chọn Gap 5 (tích hợp thước đo Gap 4)
+| Phương án | Phân loại & Dạng chi phí (Ước tính giờ) | Kết quả kiểm tra phản chứng & Khả thi | Quyết định |
+| :--- | :--- | :--- | :--- |
+| **Gap 1** *(Đồng tiến hóa đối kháng Test vs. Mutant)* | `GAP-T/M/D/C` — **Dạng ĐẮT (~160–250 giờ)** | Lập luận học thuật rất sâu nhưng phải tự dựng kiến trúc đa tác tử nhiều vòng, sinh mutant và chạy benchmark lớn (*AdverTest* tốn ~485s/method). Không thỏa tiêu chí "dễ làm nhất". | **LOẠI** |
+| **Gap 2** *(Prompt 2 bước vs. 1 bước & so với nền ~36% của R295)* | `GAP-T/D` — **Dạng RẺ (~30–40 giờ)** | Nhánh `GAP-D` mắc lỗi phương pháp luận khi lấy tỷ lệ biên dịch ~36% trên lớp OOP đa phụ thuộc (SBST 2020) để so chéo với bài toán độc lập (`stdin/stdout`). | **LOẠI** |
+| **Gap 3** *(Prompt 2 bước vs. 1 bước, ChatGPT vs. Claude trên CodeNet)* | `GAP-T/C/D` — **Dạng RẺ (~30–40 giờ)** | Luận điểm *"thiếu so sánh chéo ChatGPT vs. Claude"* bị **phản chứng trực tiếp** bởi các bài 2025–2026 trong SLR đã chạy song song cả hai họ model. | **LOẠI** |
+| **Gap 4** *(Prompt 2 bước vs. 1 bước trên CodeNet + đo tỷ lệ nguyên bản)* | `GAP-T/M` — **Dạng RẺ (~35–45 giờ)** | Thước đo **tỷ lệ compile-and-run nguyên bản (0 vòng sửa lỗi hậu kỳ)** rất sắc bén, nhưng phát biểu Gap A vẫn gộp "thiếu đánh giá ChatGPT/Claude" vào điểm mới chính. | **LẤY THƯỚC ĐO** |
+| **Gap 5** *(Bằng chứng mâu thuẫn về bước trung gian + cô lập phụ thuộc trên CodeNet)* | `GAP-C` + `GAP-D/M` — **Dạng RẺ (~35–45 giờ)** | Vượt qua mọi bước **kiểm tra phản chứng** (tự loại ngộ nhận so sánh GPT vs. Claude, thừa nhận thẳng nguy cơ *data leakage* của CodeNet ở mục *Threats to Validity*). | **CHỐT CHỌN** |
 
-1. **Vượt qua trọn vẹn bài kiểm tra phản chứng (Falsification Gate):**
-   - **Chống phản chứng về "tính mới của cặp mô hình":** Trong sổ tay, các nghiên cứu thực nghiệm mới nhất đã đối chiếu song song tới 11–13 cấu hình mô hình gồm cả họ GPT (`GPT-4.1`, `GPT-o4-mini`) và Claude (`Claude 4 Sonnet`). Gap 5 là phương án duy nhất **chủ động nhận diện và loại bỏ** cái bẫy "chưa ai so ChatGPT với Claude", đưa 2 mô hình này về đúng vai trò kiểm chứng độ ổn định kết quả (*robustness across model families*).
-   - **Chống phản chứng về "kết quả đã rõ ràng":** Các nghiên cứu dùng bước trung gian gần nhất cho kết quả trái ngược hoàn toàn (từ chênh lệch không có ý nghĩa thống kê đến cải thiện mạnh), chứng minh câu hỏi *"bước kịch bản trung gian có thực sự tăng tỷ lệ biên dịch/chạy được hay không"* vẫn là một khoảng trống thực chứng chưa ngã ngũ.
+---
 
-2. **Cô lập hoàn toàn biến gây nhiễu "Ảo giác ngoại sinh" (*Extrinsic Hallucination*):**
-   - Các nghiên cứu thực nghiệm trên dự án Java đa lớp (như `DEHALL`, `CATGen`, `ChatUniTest + ECR`) chứng minh rằng **49,03% đến >80% lỗi biên dịch** của LLM bắt nguồn từ *Undefined Symbols* và thiếu ngữ cảnh phụ thuộc chéo file/dependency bên ngoài.
-   - Tập bài toán thuật toán độc lập (`stdin`/`stdout`) của **IBM CodeNet** triệt tiêu hoàn toàn đồ thị phụ thuộc ngoài lớp, giúp cô lập 100% tác động thuần túy của cấu trúc prompt (*2 bước* vs. *1 bước*) lên năng lực sinh mã JUnit 5 hợp lệ.
+## 2. Giải thích bản chất: Gap được chọn thực sự đang nói về cái gì?
 
-3. **Tách bạch hiệu quả sinh thô khỏi hiệu ứng che lấp của vòng lặp sửa lỗi (*Repair Loop*):**
-   - Dữ liệu thực nghiệm trong sổ tay từ `LSPRAG` cho thấy giai đoạn sửa lỗi hậu kỳ (`LLM FIX`) tiêu tốn thời gian gần tương đương giai đoạn sinh ban đầu (`9.351 ms` so với `11.433 ms` trên Java), và các vòng lặp sửa lỗi thường che lấp chất lượng thực sự của lượt sinh đầu tiên.
-   - Việc đo trực tiếp tỷ lệ **compile-and-run nguyên bản (không sửa lỗi hậu kỳ)** giúp trả lời dứt khoát bài toán kinh tế kỹ thuật: liệu bỏ ra gấp đôi lượt gọi API cho prompt 2 bước có xứng đáng để giảm lỗi ngay từ đầu hay không.
+Hãy hình dung một kỹ sư muốn nhờ AI viết **Unit Test JUnit 5** cho một đoạn code Java bằng 2 cách ra lệnh (prompt):
+1. **Prompt 1 bước (Trực tiếp):** Đưa code và yêu cầu *"Hãy viết các test case JUnit 5 cho đoạn code này."*
+2. **Prompt 2 bước tách tư duy (`Kịch bản → Mã`):** Lượt 1 yêu cầu AI chỉ liệt kê các kịch bản cần kiểm thử (biên, ngoại lệ, luồng chính) bằng ngôn ngữ tự nhiên; lượt 2 mới dựa vào danh sách kịch bản đó để viết code JUnit 5.
 
-4. **Chi phí thực thi thấp nhất & Khả năng tự động hóa 100% (Dạng rẻ):**
-   - **Không tốn giờ tạo dữ liệu:** 100 bài toán Java từ IBM CodeNet là dữ liệu công khai, cấu trúc đồng nhất (`Main.java` đọc `stdin`, xuất `stdout`).
-   - **Không tốn giờ cài công cụ nặng:** Không cần cấu hình `EvoSuite` (vốn bị kẹt ở Java 8/JUnit 4 và thất bại trên nhiều dự án hiện đại). Nhóm đối chứng chính là **prompt 1 bước** trên cùng LLM.
-   - **Xác minh tự động hoàn toàn:** Toàn bộ quá trình gọi API, biên dịch bằng `javac` và chạy JUnit 5 thực hiện bằng script tự động, không tốn công gán nhãn thủ công, đảm bảo hoàn thành gọn trong khoảng **25–40 giờ** với độ lặp lại (*reproducibility*) tuyệt đối.
+**Gap này chỉ ra 3 nút thắt đang khiến giới nghiên cứu chưa thể kết luận cách nào tốt hơn:**
+
+* **Nút thắt 1 — Bằng chứng về "bước trung gian" đang mâu thuẫn (`GAP-C`):**
+  * Bài báo gốc đề xuất kỹ thuật 2 bước (`Kịch bản → Mã`) chỉ đối chứng với công cụ truyền thống (*EvoSuite*) mà **không tự đối chứng với chính nó khi dùng Prompt 1 bước** trên cùng một mô hình LLM.
+  * Khi đối chiếu với các nghiên cứu dùng bước trung gian có cấu trúc khác (kế hoạch JSON, đặc tả *docstring*, CoT, cây suy luận), kết quả đối chứng với prompt 1 bước lại **trái ngược nhau**: có bài gần như không chênh lệch (tỷ lệ lỗi biên dịch 20,10% so với 21,30% hoặc $p = 0,346$), có bài lại chênh 30–46 điểm %. Vì vậy, chưa có bằng chứng dứt khoát xem việc tốn gấp đôi lượt gọi API để tách `Kịch bản → Mã` có thực sự làm tăng tỷ lệ code test **biên dịch và chạy được ngay (compile-and-run)** hay không.
+* **Nút thắt 2 — Nhiễu từ đồ thị phụ thuộc ngoài lớp trên các dự án OOP lớn (`GAP-D`):**
+  * Toàn bộ các phép đối chứng prompt 2 bước vs. 1 bước hiện có đều chạy trên các dự án OOP đa lớp phức tạp (*Defects4J*, *SF110*, *Commons-\**), và **17/33 paper** trong SLR cùng nêu hạn chế về khả năng khái quát hóa ngoài benchmark đã dùng.
+  * Trên các dự án đa lớp, lỗi biên dịch chủ yếu do AI thiếu ngữ cảnh về class/thư viện phụ thuộc ngoài file (không biết cách khởi tạo object hoặc dựng mock), khiến lỗi do bản thân cấu trúc prompt bị hòa lẫn hoàn toàn. Chuyển sang tập bài toán thuật toán độc lập (`stdin/stdout`) của **IBM CodeNet** giúp triệt tiêu 100% phụ thuộc ngoài lớp, biến thí nghiệm thành "phòng thí nghiệm sạch" để đo tác động thuần túy của cấu trúc prompt.
+* **Nút thắt 3 — Vòng lặp tự sửa lỗi hậu kỳ (*Repair Loop*) che lấp chất lượng sinh thô (`GAP-M`):**
+  * Các framework có vòng lặp *Sinh → Chạy thử → Gửi lỗi cho AI sửa lại* tốn gần một nửa tổng thời gian chạy và cứu vãn nhiều test bị lỗi cú pháp ban đầu, làm che mất năng lực sinh nguyên bản của prompt lượt đầu tiên. Do đó, thí nghiệm này đo trực tiếp **tỷ lệ compile-and-run nguyên bản (0 vòng sửa lỗi)**.
+
+---
+
+## 3. Nguồn gốc bài báo (Papers) tạo nên Gap
+
+* **Nhóm tạo nên khoảng trống đối chứng bước trung gian (`GAP-C`):**
+  * Bài đề xuất quy trình 2 bước `Scenario → Code` (`N1` / `R086` / `R091`) — chỉ đối chứng với *EvoSuite* mà thiếu nhóm đối chứng prompt 1 bước trên cùng LLM.
+  * *Evaluating and Mitigating the Misguidance Effect of Buggy Code in LLM-Generated Unit Tests* (ISSTA 2026, `N2`) — dùng đặc tả *docstring* trung gian, báo cáo tỷ lệ lỗi biên dịch tương đương giữa các cấu hình (20,10% vs. 21,30%).
+  * *SCOUT: A Scenario-Guided Unit Test Generation Tool for Compact Open-Source LLMs* (R322, SPLASH 2026), *Reference-Based Retrieval-Augmented Unit Test Generation* (`RefTest`, R048 — tách quy trình theo *Given–When–Then*), *ConUT* (ISSTA 2026 — dùng mẫu cấu hình trung gian), *CATGen* (ISSTA 2026 — dùng khung lớp trung gian), cùng các bài dùng bước trung gian khác (`R037` kế hoạch JSON, `R058` cây suy luận, `R068` CoT, `S05`).
+* **Nhóm chứng minh nhiễu phụ thuộc ngoài lớp & vòng lặp sửa lỗi (`GAP-D` & `GAP-M`):**
+  * **17/33 paper** nêu hạn chế khái quát hóa benchmark (`R023`, `R058`, `S20`, `R035`, `R037`, `R013`, `R059`, `R032`, `R068`, `S12`, `S13`, `S19`, `S10`, `R067`, `S07`, `R039`, `N2`), trong đó `R039` chỉ rõ lỗi biên dịch do không dựng được mock phụ thuộc ngoài lớp.
+  * Nhóm paper phân tích ảnh hưởng của vòng lặp sửa lỗi hậu kỳ và thiếu ngữ cảnh phụ thuộc ngoài lớp lên tỷ lệ biên dịch và chi phí (`R047`, `R079`, `R107`, *DEHALL* FSE 2026, *LSPRAG* R055 ICSE 2026, *Context Matters* R206).
+* **Nhóm phản chứng biến mô hình (để định vị ChatGPT & Claude là biến kiểm chứng tính nhất quán):**
+  * `R032` (GPT-5, GPT-5 mini, Claude Sonnet 4.5), `S05` (GPT-4o, GPT-5, Claude Sonnet 4.5), `R067` (gpt-5.1-codex-max, claude-sonnet-4-5), `S19` (GPT-4-Turbo, Claude-3.5-Sonnet), `N2` (11 LLM có Claude 4 Sonnet).
+
+---
+
+## 4. Lợi ích nếu lấp Gap ("Vì sao làm gap này?")
+
+* **Người dùng hưởng lợi cụ thể:** Sinh viên Kỹ thuật phần mềm và các kỹ sư kiểm thử đang thiết kế quy trình (*pipeline*) sinh unit test JUnit 5 tự động ở giai đoạn sinh thô (không tích hợp vòng lặp sửa lỗi hậu kỳ tốn kém).
+* **Hậu quả nếu không lấp Gap:** Người thiết kế quy trình không có căn cứ thực nghiệm đáng tin cậy để quyết định nên tách quy trình nhắc thành 2 lượt gọi API (`Kịch bản → Mã`) hay chỉ dùng prompt 1 lượt trực tiếp, vì bằng chứng hiện tại vừa mâu thuẫn nhau vừa bị nhiễu bởi lỗi phụ thuộc ngoài lớp trên các dự án OOP lớn.
+* **Giá trị hành động đúng với mọi kịch bản kết quả:**
+  * *Nếu prompt 2 bước đạt tỷ lệ compile-and-run nguyên bản cao hơn có ý nghĩa thống kê:* Kỹ sư có cơ sở triển khai luồng `Kịch bản → Mã` để giảm lỗi biên dịch/thực thi ngay từ lượt sinh đầu tiên, tiết kiệm chi phí token và độ trễ cho khâu sửa lỗi về sau.
+  * *Nếu prompt 2 bước thấp hơn hoặc không tạo khác biệt rõ rệt:* Kỹ sư có căn cứ giữ nguyên prompt 1 bước trực tiếp nhằm cắt giảm một nửa số lượt gọi API và thời gian phản hồi mà không làm giảm hiệu quả sinh test.
+
+---
