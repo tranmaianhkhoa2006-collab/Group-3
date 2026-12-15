@@ -1,12 +1,10 @@
-# Evidence Table — Adversarial Co-Evolution for Unit Testing
+# Evidence Table (RBL-1) & Phân tích Khoảng trống Nghiên cứu (RBL-2)
 
 > **Ghi chú quy ước (RBL-1):**
 > - Toàn bộ 34 bài báo được trích xuất thành 34 dòng với đủ 10 cột bắt buộc (`Paper`, `Tool/LLM`, `Dataset`, `Metric`, `Đối chứng`, `Kết quả`, `Code`, `Hạn chế`, `Gần RQ`, `Tin cậy`).
 > - Các ô không có thông tin trong dữ liệu nguồn đã truy xuất được ghi là `N/A` (không tự điền hay suy đoán).
-> - Cột **Gần RQ** chép từ cột `near_rq` trong `03_final_included (2).pdf` ở những dòng truy xuất được; các dòng chưa truy xuất được ghi `N/A`.
-> - Cột **Tin cậy** chấm theo 4 câu hỏi (RBL-1): (1) nêu rõ thiết kế, (2) nêu rõ dataset & cỡ mẫu, (3) có baseline/đối chứng, (4) metric có định nghĩa & cách đo. `3–4 có = Cao`, `2 có = Vừa`, `0–1 có = Thấp`.
-
-## Phần I. Bảng bằng chứng (Evidence Table — 10 cột bắt buộc)
+> - Cột **Gần RQ** chép từ cột `near_rq` của `03_final_included.csv` ở những dòng truy xuất được; các dòng chưa truy xuất được ghi `N/A`.
+> - Cột **Tin cậy** chấm theo 4 câu hỏi RBL-1 (thiết kế rõ ràng, dataset & cỡ mẫu, có baseline/đối chứng, metric định nghĩa & cách đo): 3–4 có = `Cao`, 2 có = `Vừa`, 0–1 có = `Thấp`.
 
 | # | Paper | Tool/LLM | Dataset | Metric | Đối chứng | Kết quả | Code | Hạn chế | Gần RQ | Tin cậy |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -47,9 +45,9 @@
 
 ---
 
-## Phần II. Phân tích khoảng trống nghiên cứu từ Evidence Table (RBL-2)
+## Phân tích Khoảng trống Nghiên cứu (RBL-2)
 
-### 1. Sàng lọc cột Hạn chế (Gạch hạn chế đã có paper khác giải quyết)
+### 1. Sàng lọc Hạn chế từ cột `Hạn chế` (Gạch hạn chế đã có lời giải)
 
 | Nhóm hạn chế ghi nhận từ bảng | Paper nêu hạn chế | Trạng thái xử lý trong tập 34 paper | Kết luận |
 | :--- | :--- | :--- | :--- |
@@ -63,7 +61,7 @@
 
 ---
 
-### 2. Tổng hợp 4 loại Gap (Dạng Rẻ vs. Dạng Đắt, Ước lượng giờ & Cách xác minh)
+### 3. Kiểm tra Phản chứng & Đánh giá Khả thi
 
 | Mã Gap | Nội dung khoảng trống (≥ 3 paper) | Dạng Rẻ (Khuyến nghị ưu tiên) | Dạng Đắt |
 | :--- | :--- | :--- | :--- |
