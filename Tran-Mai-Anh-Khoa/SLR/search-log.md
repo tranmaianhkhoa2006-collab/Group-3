@@ -1,11 +1,211 @@
-# Search log – bước loại trùng và sàng lọc vòng 1
+# search-log.md — Nhật ký tìm kiếm, bỏ trùng, full-text và snowballing
 
-## Loại trùng (EC-D)
-- Quy tắc: cùng DOI, hoặc cùng tên + tác giả + năm; bản hội nghị và bản tạp chí mở rộng của cùng nghiên cứu tính là một paper (giữ bản tạp chí / bản đầy đủ hơn, bản kia EC-D; Wohlin et al. 2024, mục 4.3, tr. 56).
-- Trước: 252 bản ghi. Sau: 237 bản ghi. Loại 15 bản EC-D.
-- Cặp khác tiêu đề nhưng cùng nghiên cứu (cần xác nhận): R081→R057, R145→R179, R257→R070.
+- **Nhóm:** 3 (lớp BL3W) · **RQ:** SP27-W5-03 (extension)
+- **Nguồn được giao:** Google Scholar (metadata lấy qua Zotero) · **Nguồn snowballing:** Semantic Scholar
+- **Ngày lấy dữ liệu phễu chính:** 7–8/12/2026 · **Ngày snowballing:** 12/12/2026 · **Ngày cập nhật:** 14/12/2026
+- **Đếm trên file:** `01_all_records.xlsx` (2 sheet), `02_after_screening_v1.xlsx`, `03_final_included.xlsx`
+- **Liên kết:** số PRISMA chi tiết ở `prisma-flow.md`,`prisma-flow.drawio` ; bảng trích xuất ở `evidence-table.md`
 
-## Vòng 1 (title + abstract) -> 02_after_screening_v1.csv
-INCLUDE 57 | Unsure 72 | EXCLUDE 123
-- Unsure khi abstract chưa rõ IC nào đó (kể cả chưa nêu số liệu IC-E) hoặc ca biên; không EXCLUDE chỉ vì thiếu thông tin.
-- EC-A, EC-S chưa kiểm tra (cần full-text, số trang).
+## 1. RQ và search string
+
+**RQ:** Trên 100 bài Java của IBM CodeNet, test JUnit 5 do ChatGPT và Claude sinh bằng prompt hai bước (kịch bản rồi mã) có tỷ lệ biên dịch và chạy được cao hơn prompt một bước trực tiếp không?
+
+**Search string** (nguyên văn, bản 3 khối, ghi ở cột `query` của `01`):
+
+```
+("JUnit 5" OR "unit test generation" OR "test case generation" OR "CodeNet") AND (ChatGPT OR Claude OR "large language model" OR LLM OR "two-step prompting" OR "structured prompting") AND ("compilation rate" OR "compilable" OR "compile" OR "executable tests" OR "runtime errors")
+```
+
+| Khối | Nội dung | Mảnh PICO |
+|---|---|---|
+| 1 | JUnit 5, unit test generation, test case generation, CodeNet | P |
+| 2 | ChatGPT, Claude, large language model, LLM, two-step prompting, structured prompting | I |
+| 3 | compilation rate, compilable, compile, executable tests, runtime errors | O |
+
+Search string chỉ có một phiên bản; không có lần chỉnh nào được ghi lại.
+
+## 2. Các lượt search
+
+
+| Nguồn | Query | Cách xuất | Ngày xuất | Số kết quả hiển thị | Số record đưa vào `01` |
+|---|---|---|---|---|---|
+| Google Scholar | String ở mục 1 | Lưu vào Zotero, xuất file | 7/12/2026 (320) | 320 | 252 |
+
+Cột `database` của 320 dòng theo metadata Zotero: Google Scholar 202, Crossref 73, arXiv 43, DataCite 2. Cả bốn giá trị đều là metadata của record tìm qua Google Scholar, không phải bốn nguồn riêng; ở sheet 252 dòng cột `database` được ghi thống nhất là "Google Scholar".
+
+
+## 3. Kiểm các cột trống trước screening
+
+| Cột | Trống trong 320 dòng | Trống trong 252 dòng | Xử lý |
+|---|---|---|---|
+| `doi` | 200 | 140 | Không bổ sung DOI; 60 dòng trống nằm trong 68 dòng bị loại, 140 dòng (56% của 252) còn lại không có DOI nên bỏ trùng bằng tiêu đề chuẩn hoá |
+| `abstract` | 247 (77%) | 0 | Bổ sung abstract cho 179 dòng; 68 dòng còn lại không lấy được |
+| `year` | 9 | 0 | 9 dòng thiếu năm đều nằm trong 68 dòng bị loại |
+
+## 4. Bỏ trùng và loại trước screening
+
+| Bước | Trước | Sau | Ghi chú |
+|---|---|---|---|
+| Xuất từ Google Scholar (Zotero) | 320 | 320 | Trong 320 dòng có 14 tiêu đề trùng và 3 DOI trùng |
+| Loại trước screening: không lấy được abstract | 320 | 252 | 68 dòng, đều không có abstract (60 dòng không có DOI). Quy ước môn học là thiếu abstract thì đánh Unsure; nêu ở phần hạn chế |
+| Đánh dấu bản trùng (EC-D) | 252 | 252 | 18 dòng `EC-D = Y` giữ nguyên trong `01`: 17 dòng tính ở "Loại vòng 1", R266 đã qua vòng 2 (loại IC-T) |
+
+**18 dòng EC-D của phễu chính** (đối chiếu với `02`):
+
+| Dòng trùng | Giữ bản | Tiêu đề |
+|---|---|---|
+| R017 | R014 | AI Large Language Model-Based Framework for Intelligent Software Test… |
+| R018 | R015 | Beyond Heuristics? Rethinking Targeted Unit Test Generation in the Er… |
+| R019 | R016 | Context Matters: Improving the Practical Reliability of LLM-Based Uni… |
+| R081 | R057 | Casmodatest: A cascaded and model-agnostic self-directed framework fo… |
+| R111 | R095 | Method of automated integration test generation and continuous execut… |
+| R118 | R095 | Method of automated integration test generation and continuous execut… |
+| R119 | R112 | Impact Assessment of Structured Results for the Reliability of LLM-ge… |
+| R120 | R113 | Test intention guided llm-based unit test generation |
+| R121 | R114 | On the risk of coding before testing: An empirical study on LLM-based… |
+| R122 | R115 | Mutation-guided unit test generation with a large language model |
+| R125 | R098 | Zero-shot synthesis of compilable code for incomplete code snippets u… |
+| R145 | R179 | No More Manual Tests? Evaluating and Improving ChatGPT for Unit Test … |
+| R150 | R154 | TestART: Improving LLM-based Unit Testing via Co-evolution of Automat… |
+| R180 | R175 | Large-scale, Independent and Comprehensive study of the power of LLMs… |
+| R200 | R128 | LARGE LANGUAGE MODEL-ASSISTED SOFTWARE TESTING WITH AUTOMATED TEST GE… |
+| R241 | R220 | LLM-based Unit Test Generation via Property Retrieval |
+| R257 | R070 | An Evaluation Framework for Software Test Cases Generated by Large La… |
+| R266 | R230 | Multi-Agent LLM Collaboration for Unit Test Generation via Human-Test… |
+
+Ở nhánh snowballing, R365 (bản arXiv 2305.00418) trùng R177 (EASE 2024) đã Include ở phễu chính, ghi `EC-D = Y` trong `02` và không đưa vào `03`.
+
+## 5. Vòng 1 và vòng 2
+
+| Phễu | Paper từ nguồn | Còn lại trong `01` | Loại V1 | Đọc full-text | Loại V2 | Included |
+|---|---|---|---|---|---|---|
+| Chính | 320 | 252 | 205 | 47 | 22 | 25 |
+| Snowballing | | 66 (SS) | 47 (S1) | 19 (S2) | 16 (S3) | 3 (KK) |
+
+**Final tổng:** 25 + 3 = 28 = số dòng `INCLUDE` trong `03`.
+
+## 6. Paper không lấy được full-text (EC-A)
+
+Theo tài liệu môn, gắn EC-A sau khi đã thử các cách lấy full-text và ghi từng bài: DOI, cách đã thử, ngày. Mọi bài trong mục này đã thử ba cách: Unpaywall, tool tự tạo để tải, tự vào trang web của bài để tải; cả ba đều không lấy được full-text. Ngày thử ghi theo `D/MM/YYYY`.
+
+### 6.1. Phễu chính: 57 bài
+
+| ID | Tiêu đề | DOI hoặc URL | Cách đã thử | Ngày |
+|---|---|---|---|---|
+| R026 | Design and implementation of a full stack automated software te… | https://lutpub.lut.fi/handle/10024/172123 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R029 | Does Prompt Engineering Really Impact LLM-Generated Unit Tests?… | https://sol.sbc.org.br/index.php/sbes/article/view/47145 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R035 | HieraTest: Hierarchical Dependency-Driven Framework with Multi-… | https://ieeexplore.ieee.org/abstract/document/11576649/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R036 | Chatgpt vs sbst: A comparative assessment of unit test suite ge… | https://ieeexplore.ieee.org/abstract/document/10485640/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R038 | Harnessing large language models for automated software testing… | https://www.mdpi.com/2079-9292/14/7/1463 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R040 | A systematic approach for assessing large language modelsâ€™ te… | https://www.mdpi.com/2674-113X/4/1/5 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R043 | High-Coverage LLM-based Unit Test Code Generation through Contr… | https://ieeexplore.ieee.org/abstract/document/11729616/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R047 | An Empirical Study on Pragmatic Unit Test Generation with Large… | https://assets-eu.researchsquare.com/files/rs-9194820/v1_covered_c57328a4-36a0-4ebf-a807-ba3351cfb3ad.pdf | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R048 | How well LLM-based test generation techniques perform with newe… | https://ieeexplore.ieee.org/abstract/document/11600557/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R053 | Developing an Intelligent and Context-Aware Framework for Autom… | https://alfarabiuc.edu.iq/Journal/index.php/Farabi-Eng/article/view/773 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R055 | Exploration of Code Analysis Driven Unit Test Generation Method… | https://ieeexplore.ieee.org/abstract/document/11259220/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R057 | A Cascaded Pipeline for Self-Directed, Model-Agnostic Unit Test… | https://ieeexplore.ieee.org/abstract/document/11229491/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R059 | Automated Test Case Generation For Ai-Intensive Systems: an Nlp… | https://mail.svedbergopen.com/index.php/ijaiml/article/view/1637 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R062 | Evaluating the Effectiveness and Cost-Efficiency of Large Langu… | https://sol.sbc.org.br/index.php/sbqs/article/view/39000 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R065 | A Logic-Guided and Explainable Approach to LLM-Based Unit Test … | https://www.mdpi.com/2076-3417/16/5/2542 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R067 | CubeTesterAI: Automated JUnit Test Generation Using the LLaMA M… | https://ieeexplore.ieee.org/abstract/document/10988978/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R069 | A system for automated unit test generation using large languag… | https://ieeexplore.ieee.org/abstract/document/10962454/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R070 | An Evaluation Framework for Software Unit Tests Generated by La… | https://ieeexplore.ieee.org/abstract/document/11262355/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R076 | Automatic unit test generation for programming assignments usin… | https://ieeexplore.ieee.org/abstract/document/11024401/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R082 | Boosting Test Generation in Industrial Codebases: A Comparative… | https://ieeexplore.ieee.org/abstract/document/11506351/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R086 | Automating Unit Test Generation with Large Language Models: An … | không có DOI/URL | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R088 | AI-powered unit test generation via multi-LLM chaining: a case … | https://ieeexplore.ieee.org/abstract/document/11269709/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R093 | LLMs as Test Generators: A Comparative Benchmarking Study | https://sol.sbc.org.br/index.php/sbes/article/view/36983 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R112 | Impact Assessment of Structured Results for the Reliability of … | https://ieeexplore.ieee.org/abstract/document/11511497/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R113 | Test intention guided llm-based unit test generation | https://ieeexplore.ieee.org/abstract/document/11029762/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R115 | Mutation-guided unit test generation with a large language model | https://ieeexplore.ieee.org/abstract/document/11478734/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R124 | Towards Continuous Evaluation of Prompt Engineering Strategies … | https://sol.sbc.org.br/index.php/sbes/article/view/47234 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R127 | Test wars: A comparative study of SBST, symbolic execution, and… | https://ieeexplore.ieee.org/abstract/document/10989033/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R133 | Understanding llm-driven test oracle generation | https://ieeexplore.ieee.org/abstract/document/11334275/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R138 | MultiFileTest: A Multi-File-Level LLM Unit Test Generation Benc… | https://aclanthology.org/2026.findings-acl.1403/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R151 | Understanding the Effect of Agentic Iteration on LLM-Based Unit… | https://ieeexplore.ieee.org/abstract/document/11655121/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R155 | When Iterative Prompting Fails: An Empirical Study of Unit Test… | https://ieeexplore.ieee.org/abstract/document/11685714/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R159 | Novel LLM Benchmark for Unit Test Generation | https://www.diva-portal.org/smash/record.jsf?pid=diva2:2062692 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R162 | Llms and prompting for unit test generation: A large-scale eval… | https://www.computer.org/csdl/proceedings-article/ase/2024/124800c464/22gEtxtT9ja | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R166 | Improving LLM-Based Unit Test Generation Through Root-Cause-Dri… | https://ieeexplore.ieee.org/abstract/document/11662530/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R167 | LLMs for automated unit test generation and assessment in Java:… | https://ieeexplore.ieee.org/abstract/document/11334272/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R169 | Unit Test Case Generation using Large Language Models for Stude… | https://assets-eu.researchsquare.com/files/rs-8822709/v1_covered_a7761430-1046-4fd6-b461-d7a2879d721c.pdf | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R172 | TestForge: Benchmarking LLM-Based Test Case Generation | https://ieeexplore.ieee.org/abstract/document/11576750/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R174 | IntelliUnitGen: A Unit Test Case Generation Framework Based on … | https://ieeexplore.ieee.org/abstract/document/11184836/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R199 | LLMs and SLMs as Test Generators: An In-Depth Exploration of Ge… | https://ieeexplore.ieee.org/abstract/document/11816366/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R205 | Multi-Agent Assisted Automatic Test Generation for Java JSON Li… | https://ieeexplore.ieee.org/abstract/document/11396608/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R208 | GEM: A Framework for Strengthening LLM-Generated Unit Tests Usi… | https://sol.sbc.org.br/index.php/cibse/article/view/42441 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R222 | SGTest: A Semantics-Guided Framework for LLM-Driven Unit Test G… | https://ksiresearch.org/seke/seke25paper/paper043.pdf | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R226 | Reinforcement learning from automatic feedback for high-quality… | https://ieeexplore.ieee.org/abstract/document/11026897/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R227 | What you see is what you get: Attention-based self-guided autom… | https://ieeexplore.ieee.org/abstract/document/11029864/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R235 | Static analysis and llm for comprehensive java unit test genera… | https://ieeexplore.ieee.org/abstract/document/11042526/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R243 | Aster: Natural and multi-language unit test generation with llms | https://ieeexplore.ieee.org/abstract/document/11121720/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R248 | Code health in LLM-based test generation: effectiveness and tok… | https://ieeexplore.ieee.org/abstract/document/11768419/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R259 | Evaluating LLM-generated unit tests with mutation testing: Chat… | https://sol.sbc.org.br/index.php/sbqs/article/view/39001 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R263 | Navigating the labyrinth: Path-sensitive unit test generation w… | https://ieeexplore.ieee.org/abstract/document/11334655/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R275 | Class-Level Test Code Generation and Evaluation Approach Based … | https://ieeexplore.ieee.org/abstract/document/11619458/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R284 | Chatassert: Llm-based test oracle generation with external tool… | https://ieeexplore.ieee.org/abstract/document/10804561/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R288 | AI-Based Test Case Generation for Continuous Integration Pipeli… | http://internationaljournalssrp.org/index.php/ijetet/article/view/365 | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R293 | A Multi-Stage Approach for LLM-Based Automated Repair of Test C… | https://ieeexplore.ieee.org/abstract/document/11527996/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R297 | Vulnerability-Triggering Test Case Generation from Third-Party … | https://ieeexplore.ieee.org/abstract/document/11052811/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R302 | A Three-Stage Pipeline using ReAct and Reflexion for Reliable L… | https://ieeexplore.ieee.org/abstract/document/11351825/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R313 | Comparative Study on Test Case generation using Generative AI | https://ieeexplore.ieee.org/abstract/document/11166964/ | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+
+### 6.2. Nhánh snowballing
+
+| ID | Tiêu đề | DOI hoặc URL | Giai đoạn ghi EC-A | Cách đã thử | Ngày |
+|---|---|---|---|---|---|
+| R349 | EvoGPT: Leveraging LLM-Driven Seed Diversity to Improve Search-… | https://www.semanticscholar.org/paper/4a2f50f1a55d923491be66d31c67a5d89baa7a6f | Vòng 1 (02) | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R382 | Chat-like Asserts Prediction with the Support of Large Language… | không có DOI/URL | Vòng 1 (02) | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R383 | Adaptive test generation using a large language model | không có DOI/URL | Vòng 1 (02) | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R384 | Automated Test Case Repair Using Language Models | không có DOI/URL | Vòng 1 (02) | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R385 | Rethinking the Influence of Source Code on Test Case Generation | không có DOI/URL | Vòng 1 (02) | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R386 | TestBench: Evaluating Class-Level Test Case Generation Capabili… | không có DOI/URL | Vòng 1 (02) | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R329 | Budget-aware Test-Sufficient Context Selection for Java Unit Te… | 10.1109/ICBASE70763.2026.11619515 | Vòng 2 (03) | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R332 | RASTGen: Retrieval-Augmented Sequence Modeling with Syntax-Cons… | 10.55938/ijgasr.v5i5.562 | Vòng 2 (03) | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R333 | Context-aware unit test generation and error-driven iterative r… | 10.1016/j.infsof.2026.108386 | Vòng 2 (03) | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+| R335 | An Automated Unit Test Generation Method Based on Dynamic Valid… | 10.1007/s10515-026-00655-4 | Vòng 2 (03) | Unpaywall; tool tự tạo; tự tải trên web (đều không được) | 7/12/2026 |
+
+Ghi chú: `download_log.csv` ghi R332 tải được qua Unpaywall, trong khi bảng trên và `03` ghi không lấy được; cần thống nhất một trạng thái cho R332.
+
+## 7. Snowballing
+
+**Seed duy nhất: R154** (TestART, ACM TOSEM 2026, DOI 10.1145/3844945); 1 lượt, cả hai chiều, trên Semantic Scholar.
+
+| Seed | Năm | Citation | Citation/năm | near_rq |
+|---|---|---|---|---|
+| R154 | 2026 | 70 | 70,00 | P I C O |
+
+**Lý do chọn seed:** R179 có 292 citation, vượt khoảng 10–200 nên không làm seed. Trong các bài khớp 4/4 và citation 10–200, R154 có citation/năm cao nhất: R154 70,0 > R027 59,0 > R185 43,0. R154 INCLUDE ở vòng 2.
+
+**Bộ lọc khi lướt:**
+
+| Hướng | Số đã lướt | Thiếu tiêu đề | Trước 2022 (IC-Y) | Trùng với `01` | Giữ lại | Thêm vào `01` sau lướt tiêu đề |
+|---|---|---|---|---|---|---|
+| Lùi (References) | 68 | 0 | 0 | 9 | 59 | 36 |
+| Tiến (Citations) | 70 | 0 | 2 | 26 | 42 | 30 |
+
+**Kết quả theo hướng:**
+
+| Seed (DOI) | Vòng | Hướng | Số đã lướt | Số thêm vào 01 | Loại V1 | Đọc full-text | Loại V2 | Số include cuối |
+|---|---|---|---|---|---|---|---|---|
+| 10.1145/3844945 | 1 | lùi | 68 | 36 | 31 | 5 | 4 | 1 |
+| 10.1145/3844945 | 1 | tiến | 70 | 30 | 16 | 14 | 12 | 2 |
+| **Tổng** | | | | **66** | **47** | **19** | **16** | **3** |
+
+**Kiểm:** 66 − 47 = 19 · 19 − 16 = 3 ✓
+
+- Included từ snowballing: R324 và R350 (tiến), R366 (lùi).
+- Hướng tiến có paper mới: trong 30 dòng, 22 dòng năm 2026 và 7 dòng năm 2025.
+- Dòng snowballing trong `01` có `source` = `snowball-back` hoặc `snowball-fwd`, `seed` = 10.1145/3844945, ID từ R321 đến R386.
+- Bài INCLUDE mới không làm seed tiếp.
+- Kiểm tra ngẫu nhiên 2 dòng snowballing (DOI ở cột `seed` đúng là paper trích dẫn hoặc được trích dẫn): chưa ghi.
+
+## 8. Ghi chú trung thực cho báo cáo (hạn chế)
+
+1. **Một nguồn tìm kiếm** (Google Scholar); số kết quả Google Scholar không đếm vào PRISMA nhóm. Nhóm cần đủ ít nhất 3 cơ sở dữ liệu qua các thành viên khác.
+2. **68 bài không có abstract** bị loại trước screening, trái quy ước thiếu abstract thì đánh Unsure.
+3. **140/252 dòng không có DOI** nên bỏ trùng chủ yếu bằng tiêu đề; có thể còn bản trùng chưa phát hiện (ví dụ R365 và R177 khác tiêu đề, khác DOI).
+4. **200 dòng ở sheet 320 dòng còn `[TODO-QUERY]`**; chưa xác nhận các dòng này được tìm bằng string ở mục 1.
+5. **57 bài EC-A của phễu chính** đã thử Unpaywall, tool tự tạo và tự tải trên web ngày 7/12/2026 nhưng không lấy được; chưa thử email tác giả.
+6. **Hai dòng snowballing cần xác nhận bản trùng:** R386 (TestBench) trùng R160 của phễu chính (cùng tiêu đề); R383 có `EC-D = ?`.
+7. **Chưa ghi:** số kết quả Google Scholar hiển thị, nguồn bổ sung 179 abstract, kiểm tra ngẫu nhiên 2 dòng snowballing.

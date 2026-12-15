@@ -1,0 +1,21 @@
+﻿record_id,decision,doi,title,status,source_used,url,manual_link
+R324,Unsure,10.1145/3798251,Beyond Coverage: Automatic Test Suite Augmentation for Enhanced Effectiveness using Large Language Models,downloaded,unpaywall,https://eprints.gla.ac.uk/397763/1/397763.pdf,
+R325,Unsure,10.48550/arXiv.2602.13987,ATTest: Agent-Driven Tensor Testing for Deep Learning Library Modules,downloaded,arxiv-doi,https://arxiv.org/pdf/2602.13987,
+R326,Unsure,10.48550/arXiv.2610.11835,On the Risks of using LLM-Generated Tests for Regression Testing,downloaded,arxiv-doi,https://arxiv.org/pdf/2610.11835,
+R327,Unsure,10.1145/3832162,From Greedy Steps to Global Optimization: Learning Sequential Test Suite Generation,downloaded,unpaywall,https://arxiv.org/pdf/2604.01799,
+R328,Unsure,10.48550/arXiv.2607.03194,TATG: Tracking-Aware Testing Objective for LLM-based Test Generation,downloaded,arxiv-doi,https://arxiv.org/pdf/2607.03194,
+R329,Unsure,10.1109/ICBASE70763.2026.11619515,Budget-aware Test-Sufficient Context Selection for Java Unit Test Generation,not_found,,,https://doi.org/10.1109/ICBASE70763.2026.11619515
+R331,Unsure,10.48550/arXiv.2601.06615,Fixturize: Bridging the Fixture Gap in Test Generation,downloaded,arxiv-doi,https://arxiv.org/pdf/2601.06615,
+R332,Unsure,10.55938/ijgasr.v5i5.562,RASTGen: Retrieval-Augmented Sequence Modeling with Syntax-Constrained Decoding for Unit Test Case Generation,downloaded,unpaywall,https://journals.icapsr.com/index.php/ijgasr/article/download/562/811,
+R333,Unsure,10.1016/j.infsof.2026.108386,Context-aware unit test generation and error-driven iterative repair with locally deployed large language models,not_found,,,https://doi.org/10.1016/j.infsof.2026.108386
+R335,Unsure,10.1007/s10515-026-00655-4,An Automated Unit Test Generation Method Based on Dynamic Validation and Minimal Target Repair Iterative Optimization,not_found,,,https://doi.org/10.1007/s10515-026-00655-4
+R342,Unsure,10.21203/rs.3.rs-9238547/v1,When Generative AI Writes Test Cases: Scenario-Driven Evaluation of Generated Tests,downloaded,unpaywall,https://www.researchsquare.com/article/rs-9238547/latest.pdf,
+R343,Unsure,10.48550/arXiv.2506.03136,Co-Evolving LLM Coder and Unit Tester via Reinforcement Learning,downloaded,arxiv-doi,https://arxiv.org/pdf/2506.03136,
+R346,Unsure,10.1109/ICSTW64639.2025.10962485,Mutation Testing via Iterative Large Language Model-Driven Scientific Debugging,downloaded,unpaywall,https://arxiv.org/pdf/2503.08182,
+R350,Unsure,10.1145/3728951,A Large-Scale Empirical Study on Fine-Tuning Large Language Models for Unit Testing,downloaded,unpaywall,https://arxiv.org/pdf/2412.16620,
+R354,Unsure,10.1145/3639478.3640024,TestSpark: IntelliJ IDEA's Ultimate Test Generation Companion,downloaded,unpaywall,https://arxiv.org/pdf/2401.06580,
+R356,Unsure,10.48550/arXiv.2404.04966,Enhancing LLM-based Test Generation for Hard-to-Cover Branches via Program Analysis,downloaded,arxiv-doi,https://arxiv.org/pdf/2404.04966,
+R362,Unsure,10.48550/arXiv.2308.16557,Effective Test Generation Using Pre-trained Large Language Models and Mutation Testing,downloaded,arxiv-doi,https://arxiv.org/pdf/2308.16557,
+R363,Unsure,10.48550/arXiv.2302.10352,A3Test: Assertion-Augmented Automated Test Case Generation,downloaded,arxiv-doi,https://arxiv.org/pdf/2302.10352,
+R365,Unsure,10.48550/arXiv.2305.00418,Exploring the Effectiveness of Large Language Models in Generating Unit Tests,downloaded,arxiv-doi,https://arxiv.org/pdf/2305.00418,
+R366,Unsure,10.1145/3639478.3643119,Automatic Generation of Test Cases Based on Bug Reports: a Feasibility Study with Large Language Models,downloaded,unpaywall,https://arxiv.org/pdf/2310.06320,
