@@ -87,16 +87,3 @@ Trong 30 nghiên cứu `INCLUDE` từ nguồn cá nhân, nhiều bài đã thử
 > - **Kết luận:** chia 2 bước có hiệu quả hơn cách làm trực tiếp hay không.
 
 ---
-
-## 5. Phạm vi & Lưu ý cho bước gộp nhóm / *Threats to Validity*
-
-- **Giới hạn nguồn cá nhân:**
-  - Các khoảng trống trên rút ra từ **1 nguồn tìm kiếm** (Semantic Scholar), cộng snowballing một lượt và 3 paper tìm bổ sung.
-  - Khi gộp với ít nhất 3 cơ sở dữ liệu của cả nhóm (`evidence-table-merged.md`, `rq-evidence-map.md`), số đếm 17 và 10 ở mục 2 sẽ thay đổi.
-  - Bài mạnh nhất cần đối chiếu chéo với các thành viên khác là **R037 (= paper gần nhất)** và **N1 (2SZSP)**.
-- **Khác biệt cần thống nhất khi gộp:** "thiếu so sánh ChatGPT với Claude" không được nguồn của tôi ủng hộ (xem cuối mục 2). Nếu thành viên khác giữ gap này thì nhóm cần đối chiếu lại các bài R032, S05, R067, S19, N2.
-- **Rò rỉ dữ liệu:** CodeNet (2021) nhiều khả năng đã nằm trong dữ liệu huấn luyện của ChatGPT và Claude. Đây là threat chính về external/internal validity.
-  - Cách giảm thiểu: tách một tập con bài ra sau mốc dữ liệu của model để phân tích độ nhạy, như R019, R055, R068 đã làm.
-- **Lỗi runtime quan trọng hơn lỗi compile:** R037 cho thấy phần lớn suite hỏng ở bước chạy (36.25%), không phải ở bước compile (7.17%). Vì vậy O phải báo riêng hai tỷ lệ, không gộp làm một.
-- **Đặc thù CodeNet:** chương trình đọc `stdin`, ghi `stdout`. Unit test phải chuyển hướng `System.in`/`System.out`, nên cần chốt harness bằng pilot trước khi chạy tập chính.
-- **Chất lượng phát hiện lỗi:** test compile và chạy pass chưa đảm bảo phát hiện được lỗi. R037 và R039 đo mutation score bằng PIT; S20 và R055 đo phát hiện lỗi thật. Đo thêm mutation score trên các test chạy thành công là bước mở rộng sau khi xong RQ chính.
