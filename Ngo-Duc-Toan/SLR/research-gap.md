@@ -1,0 +1,74 @@
+# Research Gap (Cá nhân) — Adversarial Co-Evolution for Unit Testing
+
+- **Chủ đề sổ tay:** *Adversarial Co-Evolution for Unit Testing*
+- **Phạm vi nguồn cá nhân:** 34 paper `INCLUDE` độc nhất đang chọn trong sổ tay nghiên cứu (trích xuất đầy đủ trong `evidence-table.md`; phần lớn các bài thực nghiệm đạt mức Tin cậy **Cao**).
+- **RQ mục tiêu đề xuất:** Trên các tập lỗi thực tế hậu-cutoff (như *GrowingBugs* / *SWE-Rebench*) và *Defects4J*, việc kết hợp cơ chế **đồng tiến hóa đối kháng giữa tác tử sinh test và tác tử sinh mutant** (*Adversarial Co-Evolution*) với **ràng buộc đặc tả chống dẫn dắt sai** (*Specification/Docstring-guided*) có nâng cao tỷ lệ phát hiện lỗi thực tế (*Fault Detection Rate*) và *Mutation Score* so với đồng tiến hóa đơn thuần (*AdverTest*, *TestART*) hay hội đồng đa tác tử (*CANDOR*) trên cùng backbone LLM không, đồng thời kiểm soát được *Test Smells* và chi phí API/thời gian như thế nào?
+
+---
+
+## 1. Tổng quan hiện trạng từ SLR cá nhân (34 paper `INCLUDE`)
+
+Tổng hợp 34 nghiên cứu `INCLUDE` cho thấy lĩnh vực sinh unit test tự động bằng Mô hình Ngôn ngữ Lớn (LLM) đã dịch chuyển mạnh mẽ từ các kỹ thuật prompting tĩnh một lượt sang kiến trúc **vòng lặp phản hồi (feedback-driven)**, **truy xuất ngữ cảnh repo (RAG/LSP)** và **đồng tiến hóa đa tác tử (co-evolutionary multi-agent)**. Trong bức tranh đó, các nhánh kỹ thuật liên quan trực tiếp đến cơ chế đồng tiến hóa và đối kháng thể hiện ba xu hướng chính:
+
+- **Nhánh đồng tiến hóa sinh–sửa và thuật toán di truyền (Generation–Repair & Evolutionary Co-Evolution):**
+  Nghiên cứu *TestART: Improving LLM-based Unit Testing via Co-evolution of Automated Generation and Repair Iteration* (2026) kết hợp sửa lỗi theo mẫu (template-based repair), cơ chế phản hồi tích cực (*positive prompt injection*) và phản hồi độ phủ trên *Defects4J*, đạt Total Branch Coverage **69,40%**, Total Line Coverage **68,17%** và Pass Rate **78,55%** (cùng Mutation Coverage **53,11%** và Test Strength **79,20%**), vượt *EvoSuite* với chỉ gần một nửa số lượng test case (12.359 so với 23.570). Tương tự, *LegaTest* (*Fusing LLMs and Genetic Algorithm*, 2026) kết hợp LLM với chọn lọc/lai ghép/đột biến kiểu thuật toán di truyền trên 403 lớp Java, đạt tỷ lệ sinh thành công **93,3%** (so với *ChatUniTest* 37,97% và *EvoSuite* 33,75%) và đạt Test Strength **76,84%** (Mutation Score **46,62%**) trên 100 lớp phức tạp. Các công trình này chứng minh vòng lặp tiến hóa giúp cải thiện mạnh tính hợp lệ biên dịch và độ phủ, nhưng mục tiêu tiến hóa vẫn chủ yếu xoay quanh **sửa lỗi thực thi và tối đa hóa coverage**.
+
+- **Nhánh đồng tiến hóa đối kháng Test vs. Mutant (Adversarial Co-Evolution):**
+  Để khắc phục hạn chế "độ phủ cao nhưng bỏ sót lỗi ngữ nghĩa", *Test vs Mutant: Adversarial LLM Agents for Robust Unit Test Generation* (*AdverTest*, 2026) ghép đôi một tác tử sinh test (T) và một tác tử sinh mutant (M) cạnh tranh qua vòng phản hồi hai chiều. Trên *Defects4J* với `DeepSeek-V3.2`, *AdverTest* đạt Fault Detection Rate (**FDR**) **66,63%**, vượt *HITS* (**61,38%**), *EvoSuite* (**44,36%**), *Randoop* (**30,21%**) và *ChatUniTest* (**13,52%**), đồng thời giảm **34,3%–49,5%** chi phí API và nhanh hơn *HITS* **1,8 lần** (484,95s/method); trên *GrowingBugs* (sau mốc 12/2024) đạt FDR **65,96%** và trên Python (*SWE-Rebench*) phát hiện **11/12** lỗi. Song song đó, *UAgent: Adversarial Co-evolution for Targeted Bug Revelation in Unit Testing* đề xuất kiến trúc *TG Agent (Defender)* đối đầu *MG Agent (Attacker)* qua cơ chế *Resilience Evolution* trên nền LangGraph (~60 giây/vòng trên *HumanEval*), nhưng mới dừng ở mức trình bày khung kiến trúc và thử nghiệm sơ bộ với mutant nhân tạo, chưa hoàn tất đánh giá tỷ lệ phát hiện lỗi thực tế (*Defect Detection Rate* trên *Refactory* mới là hướng phát triển tương lai).
+
+- **Nhánh đa tác tử đồng thuận & rào cản chất lượng đầu vào/đầu ra:**
+  *CANDOR* (*Hallucination to Consensus*, 2026) sử dụng hội đồng thảo luận đa tác tử (*Planner*, *Tester*, *Requirement Engineer*) để giảm ảo giác oracle cho JUnit 5 trên *HumanEvalJava* và *LeetCodeJava*, đạt Line Coverage **0,989–0,991**, Mutation Score **0,937–0,980** và Oracle Correctness **0,894–0,930**. *TestAgent* (2026) phối hợp *Planner–Generator–Reviewer* trên *Code Knowledge Graph* đạt **92,34%** line coverage và phát hiện **154** lỗi thực tế với độ chính xác **92,22%**. Tuy nhiên, các nghiên cứu thực nghiệm độc lập cũng cảnh báo những điểm mù nghiêm trọng: *Evaluating and Mitigating the Misguidance Effect of Buggy Code* (2026) chỉ ra khi mã đầu vào có lỗi, LLM bị dẫn dắt sai (*misguided tests* chiếm **3,85%** so với **3,06%** *effective tests* ở prompt mã nguồn), trong khi *On the Diffusion of Test Smells* (2026) cho thấy test do LLM sinh phổ biến các *test smells* như *Assertion Roulette*, *Magic Number*, *Lazy Test* và *Unknown Test*.
+
+Những kết quả trên cho thấy **đồng tiến hóa đối kháng** là hướng đi rất hứa hẹn để nâng cao năng lực bắt lỗi, nhưng hiện vẫn thiếu các kiểm chứng chéo toàn diện về điều kiện biên, tính tổng quát hóa, chất lượng cấu trúc test và đối chứng trực tiếp giữa các họ kiến trúc đồng tiến hóa.
+
+---
+
+## 2. Các khoảng trống nghiên cứu (Research Gaps)
+
+Đối chiếu cột **Hạn chế** và cột **Đối chứng** của 34 bài báo trong `evidence-table.md`, các nút thắt cơ bản như lỗi cú pháp/import đơn giản hay thiếu ngữ cảnh phụ thuộc ngoài lớp đã được giải quyết đáng kể bởi *TestART* (sửa lỗi theo mẫu), *DEHALL* (giảm lỗi *Undefined Symbols* 49,03%), *CATGen*, *KTester*, *RefTest* và *LSPRAG*. Tuy nhiên, khi tập trung vào hướng **Adversarial Co-Evolution for Unit Testing**, bốn khoảng trống lớn sau (được nêu lặp lại ở >= 3 nghiên cứu) vẫn còn bỏ ngỏ.
+
+### 2.1. Bốn khoảng trống cốt lõi (GAP-T, GAP-M, GAP-D, GAP-C)
+
+1. **GAP-T — Thiếu cơ chế chống dẫn dắt sai (*Misguidance Effect*) khi chạy đồng tiến hóa đối kháng trên mã nguồn chưa được xác minh đúng:**
+   Cả *AdverTest* và *UAgent* đều vận hành vòng lặp đối kháng trên giả định mã chương trình đầu vào P là **bản tham chiếu đúng** (*fixed/reference version*). Như chính mục *Threats to Validity* của *AdverTest* thừa nhận, nếu đặt hệ thống vào bối cảnh thực tế nơi mã đầu vào có thể chứa sẵn lỗi, tác tử T và M sẽ củng cố lẫn nhau dựa trên hành vi sai (thậm chí đặt mutant lên chính dòng mã lỗi). Trong khi đó, *Evaluating and Mitigating the Misguidance Effect of Buggy Code* (2026) chứng minh việc dẫn hướng bằng đặc tả/docstring giúp giảm tỷ lệ test bị dẫn dắt sai từ **3,85%** xuống **1,91%** và tăng số test hiệu quả từ **3,06%** lên **4,98%** (dù vẫn phát sinh ~16–18% False Positive). Hiện **chưa có công trình nào tích hợp tầng ràng buộc đặc tả (specification-guided oracle)** vào vòng lặp đồng tiến hóa đối kháng *Test vs. Mutant*.
+
+2. **GAP-M — Thiếu đánh giá tác động của vòng lặp đối kháng lên *Test Smells* và sự tách rời giữa Coverage với Bug Detection:**
+   Nghiên cứu *Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness?* (2026) khẳng định ở cấp độ nội mô hình, tương quan giữa coverage và phát hiện lỗi thực tế rất yếu (*r* < 0,2), và khi mã nguồn có lỗi thì coverage gần như mất giá trị dự báo. Tương tự, *UAgent* ghi nhận nhược điểm chỉ đo bằng mutant nhân tạo có thể không phản ánh đúng lỗi tự nhiên. Đồng thời, *On the Diffusion of Test Smells in LLM-Generated Unit Tests* (2026) chỉ ra test do LLM sinh ra tích tụ nhiều *Assertion Roulette*, *Magic Number*, *Lazy Test* và thiếu xử lý ngoại lệ (*Exception Handling*) hơn *EvoSuite*. Khi vòng lặp đối kháng liên tục "nhồi" thêm test case để giết các mutant sống sót qua nhiều vòng (như *AdverTest* chạy tới 9 vòng, *UAgent* lặp nhiều chu kỳ ~60s/vòng), **chưa có nghiên cứu nào đo lường liệu quá trình đồng tiến hóa đối kháng có làm bùng phát *Test Smells* hay phình to kích thước suite một cách dư thừa hay không**.
+
+3. **GAP-D — Rò rỉ dữ liệu (*Data Leakage*) trên *Defects4J* và khoảng trống đánh giá đa ngôn ngữ / Java hiện đại hậu-cutoff:**
+   Rất nhiều bài trong SLR (*TestART*, *HITS*, *Bug Whisperer*, *Panta*, *Misguidance Effect*) vẫn lấy *Defects4J* (chủ yếu Java 8 / JUnit 4, mã nguồn cũ trước mốc cắt tri thức LLM) làm benchmark chính; *Panta* thậm chí phải loại 3 dự án (*Chart*, *Mockito*, *Closure*), còn *RefTest* gặp giới hạn *EvoSuite* chỉ chạy tối đa Java 8/11. *AdverTest* đã tiên phong đánh giá trên tập *GrowingBugs* (các lỗi thêm sau 12/2024) và 12 issues Python (*SWE-Rebench*), nhưng quy mô Python còn rất nhỏ (12 bài) và *UAgent* chưa công bố thực nghiệm trên tập lỗi thực tế (*Refactory* mới ở dạng đề xuất). Do đó, vẫn thiếu bộ kiểm chứng chuẩn hóa quy mô đủ lớn trên dữ liệu **hậu-cutoff (2025–2026)** và **đa ngôn ngữ (Java 17+ / Python)**.
+
+4. **GAP-C — Thiếu đối chứng chéo trực tiếp giữa các mô hình Đồng tiến hóa khác nhau trên cùng backbone LLM và ngân sách tính toán:**
+   Trong `evidence-table.md`, *AdverTest* chỉ đối chứng với *HITS*, *ChatUniTest*, *EvoSuite* và *Randoop*, nhưng **chưa đối chứng trực tiếp** với các kiến trúc đồng tiến hóa / đa tác tử cùng thế hệ như *TestART* (đồng tiến hóa sinh–sửa), *LegaTest* (LLM + thuật toán di truyền), *CANDOR* (hội đồng thảo luận đa tác tử) hay *TestAgent* (Code Knowledge Graph). Ngược lại, *TestART* và *LegaTest* cũng chỉ so với *EvoSuite*, *ChatUniTest*, *SymPrompt*, *UTGen* mà không có đối chứng đối kháng sinh mutant. Vì mỗi bài dùng backbone LLM khác nhau (`GPT-3.5-turbo`, `DeepSeek-V3.2`, `GPT-5-mini`, `LLaMA 3.1 70B`), hiện **chưa có bằng chứng thực nghiệm ghép cặp công bằng** để kết luận cơ chế nào (đối kháng mutant vs. tiến hóa độ phủ vs. đồng thuận đa tác tử) tối ưu nhất trên cùng một ngân sách token/thời gian.
+
+### 2.2. Kiểm tra phản chứng và Ranh giới phương pháp luận
+
+Đối chiếu với các bài **ứng viên phản chứng** (có mức Tin cậy **Cao** trong `evidence-table.md`), cần giữ ba nguyên tắc thiết kế để tránh ngụy biện thực nghiệm:
+
+- **Tách bạch hiệu ứng sửa lỗi biên dịch khỏi hiệu ứng đối kháng mutant:** Nghiên cứu *A Qualitative and Quantitative Exploration of LLM-Based Test Generation Repair Loops* (2026) cho thấy chỉ riêng vòng lặp sửa lỗi (repair loop) đã nâng tỷ lệ biên dịch lên **88,6%–98,9%**, nhưng có nguy cơ khiến LLM tự bịa lớp/hành vi giả để ép test chạy qua. Kết hợp với kết quả ablation của *AdverTest* (`w/o Mut` đạt 40,0% FDR vs. `w/ Cov-only` đạt 34,0% FDR vs. `AdverTest` đầy đủ 54,0% FDR), thiết kế mới bắt buộc phải có **ablation loại bỏ tín hiệu mutant** và **kiểm tra False Positive** trên oracle.
+- **Không dùng Coverage làm thước đo thay thế cho Fault Detection:** Theo *Do Coverage and Mutation Scores Correlate with Their Effectiveness?* (2026), độ phủ cao trên code lỗi không phản ánh năng lực bắt lỗi. Thước đo chính bắt buộc phải là **Fault Detection Rate (FDR)** trên lỗi thực tế kết hợp **Mutation Score (MS)** / **Test Strength (TS)** và kiểm định thống kê ghép cặp (*McNemar's test* hoặc *Wilcoxon signed-rank*).
+- **Kiểm soát điều kiện Reference-Version:** Khi đánh giá trên benchmark có sẵn bản *buggy* và *fixed*, cần ghi nhận rõ tỷ lệ mutant vô tình rơi vào dòng chỉ có trong bản sửa (như *AdverTest* đã minh bạch ở mục *Threats to Validity*).
+
+---
+
+## 3. Ánh xạ PICO sơ bộ
+
+| Yếu tố PICO | Thiết kế đề xuất | Căn cứ từ SLR cá nhân | Khoảng trống cần kiểm chứng |
+| :--- | :--- | :--- | :--- |
+| **P** (Population) | Các dự án/lỗi thực tế **hậu-cutoff** (Java trong *GrowingBugs* sau 12/2024; mở rộng Python *SWE-Rebench* hoặc *Refactory*) | *AdverTest* dùng *GrowingBugs* (200 bugs) + 12 Python issues; *UAgent* đề xuất *Refactory*; *DEHALL* & *CATGen* nhấn mạnh tính thực tế | Thiếu benchmark hậu-cutoff đủ lớn tránh *data leakage* của *Defects4J* và mở rộng quy mô đa ngôn ngữ (**GAP-D**) |
+| **I** (Intervention) | **Adversarial Co-Evolution có ràng buộc đặc tả** (T sinh test + M sinh mutant + *Specification/Docstring Oracle Guard* + kiểm soát *Test Smells*) | *AdverTest* (vòng đối kháng T–M), *Misguidance Effect* (giảm test sai từ 3,85% xuống 1,91% nhờ docstring), *CANDOR* (kiểm chứng oracle) | Chưa có hệ đồng tiến hóa đối kháng tích hợp cơ chế chống *misguidance* khi mã đầu vào không đảm bảo đúng (**GAP-T**) |
+| **C** (Comparison) | Đối chứng ghép cặp với: (1) *AdverTest* gốc (không đặc tả); (2) *TestART* / *LegaTest* (tiến hóa không đối kháng mutant); (3) *CANDOR* / *EvoSuite* trên cùng LLM & ngân sách | *AdverTest* mới so *HITS*, *ChatUniTest*, *EvoSuite*; *TestART* & *LegaTest* chưa so với tác tử sinh mutant | Chưa có so sánh chéo trực tiếp giữa các kiến trúc đồng tiến hóa 2025–2026 trên cùng backbone LLM (**GAP-C**) |
+| **O** (Outcome) | **FDR** (lỗi thực tế), **Mutation Score / Test Strength**, **Tỷ lệ Test Smells** (*TsDetect/JNose*), **False Positive**, Chi phí API & Thời gian | *AdverTest* (FDR, MS, Cost, Time), *Test Smells Diffusion* (AR, LT, UT, EH), *Correlate Study* (cảnh báo về coverage) | Chưa rõ vòng lặp đối kháng có làm tăng *Test Smells* hay tỷ lệ *False Positive* khi thiếu oracle đặc tả không (**GAP-M**) |
+
+---
+
+## 4. Đánh giá khả thi & Tuyên bố lấp đầy khoảng trống (Gap Statement)
+
+### 4.1. Đánh giá khả thi (Phương án tiết kiệm vs. Tốn kém)
+
+- **Phương án Rẻ (Khả thi — ước lượng ~20–28 giờ):** Tận dụng trực tiếp mã nguồn mở có sẵn trong SLR gồm **`AdverTest`** (`https://github.com/jmueducn/AdverTest`), **`CANDOR`** (`https://github.com/qiqiguana/candor`) và **`ChatUniTest`** (`https://github.com/ZJU-ACES-ISE/ChatUniTest`) làm baseline trên cùng 1–2 backbone LLM tiết kiệm (như `DeepSeek-V3.2` hoặc `GPT-4o-mini`). Chạy trên tập mẫu **50–100 lỗi hậu-cutoff** của *GrowingBugs* (tương tự cỡ mẫu ablation 50 bugs của *AdverTest*) kết hợp bộ đo tự động có sẵn **`TsDetect`/`JNose`** (đo *Test Smells*) và **`PITest`/`MAJOR`** (đo *Mutation Score*). Xác minh bằng **McNemar's test** (cho FDR nhị phân) và **Wilcoxon signed-rank** (cho Test Smells/MS).
+- **Phương án Đắt (Không khuyến nghị ở bước đầu — >80–120 giờ):** Tự xây dựng tập dữ liệu lỗi thực tế đa ngôn ngữ mới hoàn toàn từ các repo GitHub 2026 hoặc tự huấn luyện/fine-tune riêng mô hình sinh mutant và mô hình đánh giá *Test Smells*.
+
+### 4.2. Tuyên bố lấp đầy khoảng trống (Gap Statement)
+
+> Để lấp đầy các khoảng trống trên, nghiên cứu tiến hành thực nghiệm đối chứng ghép cặp trên tập lỗi thực tế hậu-cutoff (**GrowingBugs**) với cùng backbone LLM và ngân sách API/thời gian, so sánh trực tiếp kiến trúc **đồng tiến hóa đối kháng có ràng buộc đặc tả** (kết hợp cặp tác tử Test–Mutant với cơ chế đối chiếu đặc tả/docstring chống *misguidance*) chống lại **đồng tiến hóa đối kháng thuần mã nguồn** (*AdverTest*), **đồng tiến hóa sinh–sửa** (*TestART*) và **đa tác tử đồng thuận** (*CANDOR*). Nghiên cứu đo lường đồng thời năng lực bắt lỗi thực tế (**FDR**), chất lượng kiểm định (**Mutation Score / Test Strength**), **tỷ lệ Test Smells** (*TsDetect/JNose*) và **False Positive**, qua đó xác định liệu cơ chế đối kháng có ràng buộc đặc tả có khắc phục được điểm mù của giả định mã đúng và kiểm soát được sự gia tăng mùi kiểm thử qua các vòng tiến hóa hay không.
