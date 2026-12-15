@@ -1,21 +1,28 @@
 PHỄU CHÍNH (chốt trước, số không đổi)
-[Paper từ [tên nguồn] (N = XX)]
+[Paper từ ACM DL (N = 337)]
         ↓
-[Sau dedup (N = YY)]  ← = số dòng trong 01_all_records.csv
+[Sau dedup (N = 298)]  ← = số dòng trong 01_all_records.csv
         ↓
-[Loại V1 (N = ZZ): EC-O=a, EC-S=b, ...]
+[Loại V1 (N = 259): EC-O=a, EC-S=b, ...]
         ↓
-[Full-text đọc (N = WW)]
+[Full-text đọc (N = 40)]
         ↓
-[Loại V2 (N = VV): EC-A=x, IC-E=y, ...]
+[Loại V2 (N = 21): EC-A=x, IC-E=y, ...]
         ↓
-[Final phễu chính (N = UU)]  ← = dòng Include, source = search
+[Final phễu chính (N = 19)]  ← = dòng Include, source = search
 
 NHÁNH SNOWBALLING (làm sau V2, từ seed INCLUDE)
-[Snowballing (N = SS)]  ← = tổng “Số thêm vào 01”
+[Snowballing (N = 132)]  ← = tổng “Số thêm vào 01”
         ↓
-[Loại V1 (N = S1)] → [Full-text đọc (N = S2)] → [Loại V2 (N = S3)]
+[Loại V1 (N = 68)] → [Full-text đọc (N = 62)] → [Loại V2 (N = 22)]
         ↓
-[Included từ snowballing (N = KK)]  ← = dòng Include, source = snowball-*
+[Included từ snowballing (N = 26)]  ← = dòng Include, source = snowball-*
+        ↓
+TỔNg ACM và snoballing = 19 + 26 = 43
+        ↓
+Lọc trùng từ TỔNG 9
+        ↓
+TỔNG: Final included = 34  ← = số dòng Include trong 03📋 Copy
 
-TỔNG: Final included = UU + KK  ← = số dòng Include trong 03📋 Copy
+
+
