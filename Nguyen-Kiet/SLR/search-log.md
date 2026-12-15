@@ -14,7 +14,7 @@
 
 | Nguồn | Phương thức | Tổng thu được (`XX`) | Loại trùng (`EC-D`) | Vào sàng lọc V1 |
 | :--- | :--- | :---: | :---: | :---: |
-| OpenAlex | Cào metadata theo Search String A | **164** | **7** | **157** *(155 bản ghi trong `02_after_screening_v1.csv`)* |
+| OpenAlex | Cào metadata theo Search String A | **164** | **7** | **157**  |
 
 ## 3. Bảng nhật ký Snowballing (1 lượt)
 
