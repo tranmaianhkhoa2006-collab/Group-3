@@ -1,7 +1,7 @@
 # Research Gap (Cá nhân) — Adversarial Co-Evolution for Unit Testing
 
-- **Chủ đề sổ tay:** *Adversarial Co-Evolution for Unit Testing*
-- **Phạm vi nguồn cá nhân:** 34 paper `INCLUDE` độc nhất đang chọn trong sổ tay nghiên cứu (trích xuất đầy đủ trong `evidence-table.md`; phần lớn các bài thực nghiệm đạt mức Tin cậy **Cao**).
+- **Chủ đề sổ tay:** Trên 100 bài toán Java thuộc IBM CodeNet, test JUnit 5 do ChatGPT và Claude sinh bằng prompt hai bước (kịch bản rồi mã) có tỷ lệ biên dịch và chạy được cao hơn prompt một bước trực tiếp không?
+- **Phạm vi nguồn cá nhân:** 34 paper `INCLUDE` độc nhất được tổng hợp từ sổ tay nghiên cứu (trích xuất đầy đủ trong `evidence-table.md`, kèm 3 tài liệu theo dõi sàng lọc `01_all_records`, `02_after_screening_v1`, `03_final_included`; phần lớn các bài thực nghiệm đạt mức Tin cậy **Cao**).
 - **RQ mục tiêu đề xuất:** Trên các tập lỗi thực tế hậu-cutoff (như *GrowingBugs* / *SWE-Rebench*) và *Defects4J*, việc kết hợp cơ chế **đồng tiến hóa đối kháng giữa tác tử sinh test và tác tử sinh mutant** (*Adversarial Co-Evolution*) với **ràng buộc đặc tả chống dẫn dắt sai** (*Specification/Docstring-guided*) có nâng cao tỷ lệ phát hiện lỗi thực tế (*Fault Detection Rate*) và *Mutation Score* so với đồng tiến hóa đơn thuần (*AdverTest*, *TestART*) hay hội đồng đa tác tử (*CANDOR*) trên cùng backbone LLM không, đồng thời kiểm soát được *Test Smells* và chi phí API/thời gian như thế nào?
 
 ---
