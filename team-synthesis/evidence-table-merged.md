@@ -1,6 +1,6 @@
 # Bảng bằng chứng hợp nhất (Evidence Table Merged) — Nhóm 3
 
-**Học phần:** SWT302 · **Tài liệu:** RBL-1, Bước 11 · **Phạm vi:** các paper INCLUDE của cả nhóm
+**Học phần:** SWT301 · **Tài liệu:** RBL-1, Bước 11 · **Phạm vi:** các paper INCLUDE của cả nhóm
 
 > **N = 70** paper INCLUDE duy nhất, được tổng hợp từ 152 dòng trong 5 bảng cá nhân, sau khi loại các dòng trùng lặp và 5 paper không đạt yêu cầu (xem Mục 3).
 
